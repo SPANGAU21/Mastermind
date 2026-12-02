@@ -1,5 +1,5 @@
 import random
-import sys
+
 
 print("Datorn kommer att slumpa fram en kod på fyra siffror mellan 1 och 6.")
 print("Du ska försöka gissa denna kods siffror på max 12 drag.")
@@ -73,11 +73,27 @@ while i <=12:
                 spela_igen=input("vill du spela igen?").lower().replace(" ","")
                 if spela_igen == "nej":
                     print("Tack för att du spela")
-                    sys.exit()
+                    quit()
                 if spela_igen == "ja":
                     ändra_svårhetsnivå = input("Vill du ändra svårhetsnivå?")
-                    if ändra_svårhetsnivå == "ja":
-                        if True:
+                    if ändra_svårhetsnivå == "nej":
+                        svar = []
+                        i = 0
+
+                        if svårhetsnivå == "lätt":
+                            while i < 4:
+                                r = random.randint(1,6)
+                                if r not in svar:
+                                    svar.append(r)
+                                    i += 1
+                        elif svårhetsnivå == "svårt":
+                            while i < 4:
+                                svar.append(random.randint(1,6))
+                                i += 1
+
+                        break
+                    
+                    else:
                             try:
                                 svårhetsnivå = input("Ange önskad nivå: lätt/svårt:").lower().replace(" ","")
                                 if svårhetsnivå == "lätt":
@@ -88,22 +104,22 @@ while i <=12:
                                     print("Svara bara lätt eller svårt!")
                             except ValueError:
                                 print("Ett fel uppstod, försök igen")
-                        if svårhetsnivå == "lätt":
-                            while i <4:
-                                r = random.randint(1,6)
-                                svar.append(r) 
-                                for a in range(i):
-                                    if svar[i] == svar[a]:
-                                        svar.pop(i)
-                                        i -= 1
-                                        break
-                                i+=1
-                
+                            if svårhetsnivå == "lätt":
+                                while i <4:
+                                    r = random.randint(1,6)
+                                    svar.append(r) 
+                                    for a in range(i):
+                                        if svar[i] == svar[a]:
+                                            svar.pop(i)
+                                            i -= 1
+                                            break
+                                    i+=1
+                    
 
-                        elif svårhetsnivå == "svårt":
-                            while i < 4:
-                                svar.append(random.randint(1,6))                  
-                                i+=1
+                            elif svårhetsnivå == "svårt":
+                                while i < 4:
+                                    svar.append(random.randint(1,6))                  
+                                    i+=1
                     i=0
                     rätt_plats=0
                     rätt_gissat=0
