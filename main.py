@@ -1,4 +1,5 @@
 import random
+import sys
 
 print("Datorn kommer att slumpa fram en kod på fyra siffror mellan 1 och 6.")
 print("Du ska försöka gissa denna kods siffror på max 12 drag.")
@@ -72,11 +73,11 @@ while i <=12:
                 spela_igen=input("vill du spela igen?").lower().replace(" ","")
                 if spela_igen == "nej":
                     print("Tack för att du spela")
-                    break
-                elif spela_igen == "ja":
+                    sys.exit()
+                if spela_igen == "ja":
                     ändra_svårhetsnivå = input("Vill du ändra svårhetsnivå?")
                     if ändra_svårhetsnivå == "ja":
-                        while True:
+                        if True:
                             try:
                                 svårhetsnivå = input("Ange önskad nivå: lätt/svårt:").lower().replace(" ","")
                                 if svårhetsnivå == "lätt":
